@@ -4,9 +4,12 @@
   function put(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
   var els=[].slice.call(document.querySelectorAll('[data-en]'));
   els.forEach(function(e){ e.setAttribute('data-de',e.innerHTML); });
+  var hrefs=[].slice.call(document.querySelectorAll('[data-href-en]'));
+  hrefs.forEach(function(a){ a.setAttribute('data-href-de',a.getAttribute('href')); });
   function setLang(l){
     document.documentElement.lang=l;
     els.forEach(function(e){ e.innerHTML=e.getAttribute('data-'+l); });
+    hrefs.forEach(function(a){ a.setAttribute('href',a.getAttribute('data-href-'+l)); });
     [].forEach.call(document.querySelectorAll('.lang button'),function(b){ b.classList.toggle('on',b.dataset.l===l); });
     var t=document.querySelector('.tab.on'); if(t){ showTab(t); }
     var pt=document.body.getAttribute('data-title-'+l); document.title=pt||(l==='en'?'Lumen – the Kodi skin':'Lumen – der Skin für Kodi');
